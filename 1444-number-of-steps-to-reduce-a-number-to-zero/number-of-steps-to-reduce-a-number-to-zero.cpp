@@ -1,16 +1,20 @@
 class Solution {
 public:
     int numberOfSteps(int num) {
-        int resSteps = 0;
-        while (num != 0) {
-            if (num % 2 == 0) {
-                num = num / 2;
-                resSteps++;
-            } else {
-                num = num - 1;
-                resSteps++;
+
+        int steps = 0;
+
+        while(num != 0){
+            if(num % 2 == 0){
+                num = num/2 ;
+                steps++;
             }
+            else{
+                num = num -1;
+                steps++;
+            }
+
         }
-        return resSteps;
+        return steps;
     }
 };
