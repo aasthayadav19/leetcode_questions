@@ -11,24 +11,40 @@
 class Solution {
 public:
     bool isPalindrome(ListNode* head) {
-        vector<int>newArray;
-
-        ListNode*curr = head;
-        while(curr != nullptr){
-            newArray.push_back(curr->val);
-            curr = curr->next;
+        // Base case: list khaali hai ya sirf 1 node hai
+        if (head == nullptr || head->next == nullptr) {
+            return true;
         }
 
-        int left = 0;
-        int right = newArray.size() - 1;
+        //  Middle node dhundho
+        ListNode* slow = head;
+        ListNode* fast = head;
+        while (fast != nullptr && fast->next != nullptr) {
+            slow = slow->next;       
+            fast = fast->next->next; 
+        }
 
-        while(left<right){
-            if( newArray[left] != newArray[right]){
-                return false;
+        // Second half ko reverse karo
+        ListNode* prev = nullptr;
+        ListNode* curr = slow;
+        while (curr != nullptr) {
+            ListNode* nextNode = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr = nextNode;
+        }
+
+        //  First half aur reversed second half ko compare karo
+        ListNode* firstHalf = head;
+        ListNode* secondHalf = prev;
+        while (secondHalf != nullptr) {
+            if (firstHalf->val != secondHalf->val) {
+                return false; // Ek bhi mismatch matlab palindrome nahi 
             }
-            left++;
-            right--;
+            firstHalf = firstHalf->next;
+            secondHalf = secondHalf->next;
         }
+
         return true;
     }
 };
