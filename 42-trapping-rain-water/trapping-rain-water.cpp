@@ -3,26 +3,26 @@ public:
     int trap(vector<int>& height) {
         int n = height.size();
 
-        int ans = 0;
-        int l=0;
-        int r=n-1;
+        int totalWater = 0;
+        int left=0;
+        int right=n-1;
 
-        int lMax = 0;
-        int rMax = 0;
+        int leftMax = 0;
+        int rightMax = 0;
 
-        while(l<r){
-            lMax = max(lMax, height[l]);
-            rMax = max(rMax, height[r]);
+        while(left<right){
+            leftMax = max(leftMax, height[left]);
+            rightMax = max(rightMax, height[right]);
 
-            if(lMax < rMax){
-                ans += lMax - height[l];
-                l++;
+            if(leftMax < rightMax){
+                totalWater += leftMax - height[left];
+                left++;
             }
             else{
-                ans += rMax - height[r];
-                r--;
+                totalWater += rightMax - height[right];
+                right--;
             }
         }
-        return ans;
+        return totalWater;
     }
 };
